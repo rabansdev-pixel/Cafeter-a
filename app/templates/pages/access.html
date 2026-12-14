@@ -72,9 +72,6 @@ endblock %}
                     {% endif %}
                 </div>
                 {% endif %}
-                {% if config.RECAPTCHA_SITE_KEY %}
-                <div class="access-captcha"><div class="g-recaptcha" data-sitekey="{{ config.RECAPTCHA_SITE_KEY }}" data-size="normal" data-theme="dark"></div></div>
-                {% endif %}
                 <button class="account-button primary" type="submit">{{ {'login':'Entrar', 'register':'Crear
                     cuenta', 'recover':'Enviar enlace de recuperación'}[mode] }}</button>
             </fieldset>
@@ -87,4 +84,4 @@ endblock %}
     </section>
 </main>
 {% endblock %}
-{% block extra_scripts %}<script src="{{ url_for('static', filename='js/access-form.js', v='1') }}" defer></script><script src="{{ url_for('static', filename='js/password-field.js', v='1') }}" defer></script>{% if config.RECAPTCHA_SITE_KEY %}<script src="{{ url_for('static', filename='js/captcha-theme.js', v='2') }}"></script><script src="https://www.google.com/recaptcha/enterprise.js?hl=es&amp;render=explicit&amp;onload=renderAccessCaptcha" async defer></script>{% endif %}{% if firebase_config and mode != 'recover' %}<script type="module" src="{{ url_for('static', filename='js/firebase-login.js', v='4') }}"></script>{% endif %}{% endblock %}
+{% block extra_scripts %}<script src="{{ url_for('static', filename='js/access-form.js', v='1') }}" defer></script><script src="{{ url_for('static', filename='js/password-field.js', v='1') }}" defer></script>{% if firebase_config and mode != 'recover' %}<script type="module" src="{{ url_for('static', filename='js/firebase-login.js', v='5') }}"></script>{% endif %}{% endblock %}
