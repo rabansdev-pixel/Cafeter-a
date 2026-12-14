@@ -33,7 +33,6 @@ class AccountControllerTests(unittest.TestCase):
         self.db = self.mock('db')
         self.render = self.mock('render_template', return_value='rendered')
         self.throttle = self.mock('throttle', return_value=True)
-        self.captcha = self.mock('verify_captcha')
         self.audit = self.mock('audit')
         self.auth = self.mock('authenticate', return_value=None)
         self.save = self.mock('save_product')
@@ -175,10 +174,9 @@ class AccountControllerTests(unittest.TestCase):
         self.throttle.return_value=True
         for role in ['customer','admin']:
             self.establish.return_value=self.user(role)
-            response=self.client.post('/api/session',json={'id_token':'id','refresh_token':'refresh','captcha_token':'captcha'})
+            response=self.client.post('/api/session',json={'id_token':'id','refresh_token':'refresh'})
             self.assertEqual(response.json['redirect'],'/cuenta' if role=='customer' else '/admin')
             self.establish.assert_called_with('id','',refresh_token='refresh')
-            self.captcha.assert_called_with('captcha')
         for error,status in [(controller.firebase.FirebaseError('offline',status=503),503),(IntegrityError('insert',{},Exception()),409)]:
             self.establish.side_effect=error
             self.assertEqual(self.client.post('/api/session',json={}).status_code,status)

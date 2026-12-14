@@ -23,7 +23,6 @@ def isolated_test_environment():
         patch.setenv('SECRET_KEY', secrets.token_hex(32))
         patch.setenv('ALLOW_DATABASE_TESTS', '1')
         patch.setenv('AUTH_PROVIDER', 'local')
-        patch.setenv('RECAPTCHA_SITE_KEY', '')
         yield
 
 

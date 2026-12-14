@@ -33,7 +33,6 @@ html[data-home-theme='light'] .access-ui .account-button.primary { border-color:
 .access-ui .password-field input { padding-right:54px; }
 .access-ui .password-toggle { top:4px; right:4px; border-radius:10px; }
 .access-ui .password-recovery { display:flex; justify-content:flex-end; align-items:center; min-height:44px; font-size:12px; }
-.access-ui .access-captcha { margin:12px 0 20px; }
 .access-ui .access-switch { text-align:center; font-size:12px; margin:18px 0 0; padding:0; border:0; }
 .access-ui .access-switch a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:4px; }
 .access-ui .access-footnote { text-align:center; margin-top:4px; font-size:10px; }
@@ -62,5 +61,3 @@ html[data-home-theme='light'] .access-ui .access-story::after { background:rgba(
 .access-ui .access-back svg { width:16px; height:16px; flex:none; fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
 
 /* Google supplies its own theme; avoid native iframe borders in dark mode. */
-.access-ui .access-captcha { color-scheme:light; }
-.access-ui .access-captcha iframe { display:block; border:0; background:transparent; }
